@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Étudiant')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main>
+    <h1 th:text="${etudiant.id == null} ? 'Nouvel étudiant' : 'Modifier un étudiant'"></h1>
+    <form th:action="@{/etudiants/enregistrer}" th:object="${etudiant}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" th:field="*{nom}">
+        <span class="error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" th:field="*{prenom}">
+        <span class="error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
+
+        <label for="dateNaissance">Date de naissance</label>
+        <input type="date" id="dateNaissance" th:field="*{dateNaissance}">
+        <span class="error" th:if="${#fields.hasErrors('dateNaissance')}" th:errors="*{dateNaissance}"></span>
+
+        <label for="classe">Classe</label>
+        <input type="text" id="classe" th:field="*{classe}">
+        <span class="error" th:if="${#fields.hasErrors('classe')}" th:errors="*{classe}"></span>
+
+        <label for="nomParent">Nom du parent</label>
+        <input type="text" id="nomParent" th:field="*{nomParent}">
+
+        <label for="telephoneParent">Téléphone du parent</label>
+        <input type="text" id="telephoneParent" th:field="*{telephoneParent}">
+
+        <p>
+            <button class="btn" type="submit">Enregistrer</button>
+            <a class="btn secondary" th:href="@{/etudiants}">Annuler</a>
+        </p>
+    </form>
+</main>
+</body>
+</html>

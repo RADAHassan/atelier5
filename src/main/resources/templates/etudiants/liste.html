@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Étudiants')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main>
+    <h1>Liste des étudiants</h1>
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+
+    <form class="search" th:action="@{/etudiants}" method="get">
+        <input type="text" name="q" th:value="${q}" placeholder="Rechercher par nom ou prénom">
+        <button class="btn secondary" type="submit">Rechercher</button>
+        <a class="btn" sec:authorize="hasRole('ADMIN')" th:href="@{/etudiants/nouveau}">+ Nouvel étudiant</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr><th>Nom</th><th>Prénom</th><th>Naissance</th><th>Classe</th><th>Parent</th><th>Téléphone</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${etudiants}">
+            <td th:text="${e.nom}"></td>
+            <td th:text="${e.prenom}"></td>
+            <td th:text="${#temporals.format(e.dateNaissance, 'dd/MM/yyyy')}"></td>
+            <td th:text="${e.classe}"></td>
+            <td th:text="${e.nomParent}"></td>
+            <td th:text="${e.telephoneParent}"></td>
+            <td>
+                <a class="btn secondary" th:href="@{/absences(etudiantId=${e.id})}">Absences</a>
+                <span sec:authorize="hasRole('ADMIN')">
+                    <a class="btn" th:href="@{/etudiants/{id}/modifier(id=${e.id})}">Modifier</a>
+                    <form class="inline" th:action="@{/etudiants/{id}/supprimer(id=${e.id})}" method="post"
+                          onsubmit="return confirm('Supprimer cet étudiant et ses absences ?');">
+                        <button class="btn danger" type="submit">Supprimer</button>
+                    </form>
+                </span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(etudiants)}"><td colspan="7">Aucun étudiant.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

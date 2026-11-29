@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Absences')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main>
+    <h1>Liste des absences</h1>
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+
+    <form class="search" th:action="@{/absences}" method="get">
+        <select name="etudiantId" style="max-width:300px">
+            <option value="">Tous les étudiants</option>
+            <option th:each="e : ${etudiants}" th:value="${e.id}" th:text="${e.nomComplet}"
+                    th:selected="${e.id == etudiantId}"></option>
+        </select>
+        <button class="btn secondary" type="submit">Filtrer</button>
+        <a class="btn" th:href="@{/absences/nouvelle(etudiantId=${etudiantId})}">+ Nouvelle absence</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr><th>Date</th><th>Étudiant</th><th>Motif</th><th>Justifiée</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${absences}">
+            <td th:text="${#temporals.format(a.dateAbsence, 'dd/MM/yyyy')}"></td>
+            <td th:text="${a.etudiant.nomComplet}"></td>
+            <td th:text="${a.motif}"></td>
+            <td><span class="tag" th:classappend="${a.justifiee} ? 'oui' : 'non'"
+                      th:text="${a.justifiee} ? 'Oui' : 'Non'"></span></td>
+            <td>
+                <a class="btn" th:href="@{/absences/{id}/modifier(id=${a.id})}">Modifier</a>
+                <form class="inline" th:action="@{/absences/{id}/supprimer(id=${a.id})}" method="post"
+                      onsubmit="return confirm('Supprimer cette absence ?');">
+                    <button class="btn danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(absences)}"><td colspan="5">Aucune absence.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

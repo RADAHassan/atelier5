@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titre)">
+    <meta charset="UTF-8">
+    <title th:text="${titre} + ' - Gestion des absences'">Titre</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="navbar">
+    <strong>École maternelle</strong>
+    <a th:href="@{/etudiants}">Étudiants</a>
+    <a th:href="@{/absences}">Absences</a>
+    <span class="spacer"></span>
+    <span class="user">
+        <span sec:authentication="name">user</span>
+        (<span sec:authentication="principal.authorities">ROLE</span>)
+    </span>
+    <form th:action="@{/logout}" method="post" class="inline">
+        <button type="submit">Déconnexion</button>
+    </form>
+</nav>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Absence')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main>
+    <h1 th:text="${absence.id == null} ? 'Nouvelle absence' : 'Modifier une absence'"></h1>
+    <form th:action="@{/absences/enregistrer}" th:object="${absence}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="etudiant">Étudiant</label>
+        <select id="etudiant" name="etudiant.id">
+            <option value="">-- Choisir --</option>
+            <option th:each="e : ${etudiants}" th:value="${e.id}" th:text="${e.nomComplet}"
+                    th:selected="${absence.etudiant != null and absence.etudiant.id == e.id}"></option>
+        </select>
+        <span class="error" th:if="${#fields.hasErrors('etudiant')}" th:errors="*{etudiant}"></span>
+
+        <label for="dateAbsence">Date</label>
+        <input type="date" id="dateAbsence" th:field="*{dateAbsence}">
+        <span class="error" th:if="${#fields.hasErrors('dateAbsence')}" th:errors="*{dateAbsence}"></span>
+
+        <label for="motif">Motif</label>
+        <input type="text" id="motif" th:field="*{motif}">
+
+        <label><input type="checkbox" th:field="*{justifiee}"> Absence justifiée</label>
+
+        <p>
+            <button class="btn" type="submit">Enregistrer</button>
+            <a class="btn secondary" th:href="@{/absences}">Annuler</a>
+        </p>
+    </form>
+</main>
+</body>
+</html>
